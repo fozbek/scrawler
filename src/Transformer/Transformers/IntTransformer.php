@@ -8,7 +8,11 @@ final class IntTransformer implements TransformerInterface
 {
     public function transform($value)
     {
-        return (int) $value;
+        if (is_scalar($value) || $value === null || is_array($value) || is_resource($value)) {
+            return (int) $value;
+        }
+
+        return $value;
     }
 
     public function getName(): string

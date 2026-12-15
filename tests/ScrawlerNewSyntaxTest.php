@@ -68,9 +68,11 @@ final class ScrawlerNewSyntaxTest extends TestCase
 
         $result = $this->scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(3, $result["items"]);
-        $this->assertEquals("Item 1", $result["items"][0]["text"]);
-        $this->assertEquals("Item 2", $result["items"][1]["text"]);
+        $this->assertSame([
+            ["text" => "Item 1"],
+            ["text" => "Item 2"],
+            ["text" => "Item 3"],
+        ], $result["items"]);
     }
 
     public function testNewListSyntaxWithLimit(): void
@@ -88,9 +90,11 @@ final class ScrawlerNewSyntaxTest extends TestCase
 
         $result = $this->scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(3, $result["items"]);
-        $this->assertEquals("1", $result["items"][0]["text"]);
-        $this->assertEquals("3", $result["items"][2]["text"]);
+        $this->assertSame([
+            ["text" => "1"],
+            ["text" => "2"],
+            ["text" => "3"],
+        ], $result["items"]);
     }
 
     public function testNewListSyntaxWithOffset(): void
@@ -108,9 +112,11 @@ final class ScrawlerNewSyntaxTest extends TestCase
 
         $result = $this->scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(3, $result["items"]);
-        $this->assertEquals("3", $result["items"][0]["text"]);
-        $this->assertEquals("5", $result["items"][2]["text"]);
+        $this->assertSame([
+            ["text" => "3"],
+            ["text" => "4"],
+            ["text" => "5"],
+        ], $result["items"]);
     }
 
     public function testNewListSyntaxWithLimitAndOffset(): void
@@ -129,9 +135,10 @@ final class ScrawlerNewSyntaxTest extends TestCase
 
         $result = $this->scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(2, $result["items"]);
-        $this->assertEquals("2", $result["items"][0]["text"]);
-        $this->assertEquals("3", $result["items"][1]["text"]);
+        $this->assertSame([
+            ["text" => "2"],
+            ["text" => "3"],
+        ], $result["items"]);
     }
 
     public function testNewListSyntaxWithTransformers(): void
@@ -155,9 +162,10 @@ final class ScrawlerNewSyntaxTest extends TestCase
 
         $result = $this->scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(2, $result["products"]);
-        $this->assertEquals('$10.99', $result["products"][0]["price"]);
-        $this->assertEquals('$20.50', $result["products"][1]["price"]);
+        $this->assertSame([
+            ["price" => '$10.99'],
+            ["price" => '$20.50'],
+        ], $result["products"]);
     }
 
     public function testBackwardCompatibilityOldListSyntax(): void
@@ -175,9 +183,10 @@ final class ScrawlerNewSyntaxTest extends TestCase
 
         $result = $this->scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(2, $result["items"]);
-        $this->assertEquals("A", $result["items"][0]["text"]);
-        $this->assertEquals("B", $result["items"][1]["text"]);
+        $this->assertSame([
+            ["text" => "A"],
+            ["text" => "B"],
+        ], $result["items"]);
     }
 
     public function testComplexSchemaNewSyntax(): void
@@ -211,9 +220,10 @@ final class ScrawlerNewSyntaxTest extends TestCase
         $this->assertEquals("ARTICLE TITLE", $result["title"]);
         $this->assertEquals("John Doe", $result["author"]);
         $this->assertIsInt($result["timestamp"]);
-        $this->assertCount(2, $result["tags"]);
-        $this->assertEquals("php", $result["tags"][0]["name"]);
-        $this->assertEquals("web", $result["tags"][1]["name"]);
+        $this->assertSame([
+            ["name" => "php"],
+            ["name" => "web"],
+        ], $result["tags"]);
     }
 
     public function testAttributeFromCurrentElement(): void
@@ -235,12 +245,9 @@ final class ScrawlerNewSyntaxTest extends TestCase
 
         $result = $this->scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(2, $result["items"]);
-        $this->assertEquals("item1", $result["items"][0]["id"]);
-        $this->assertEquals("100", $result["items"][0]["value"]);
-        $this->assertEquals("First", $result["items"][0]["text"]);
-        $this->assertEquals("item2", $result["items"][1]["id"]);
-        $this->assertEquals("200", $result["items"][1]["value"]);
-        $this->assertEquals("Second", $result["items"][1]["text"]);
+        $this->assertSame([
+            ["id" => "item1", "value" => "100", "text" => "First"],
+            ["id" => "item2", "value" => "200", "text" => "Second"],
+        ], $result["items"]);
     }
 }

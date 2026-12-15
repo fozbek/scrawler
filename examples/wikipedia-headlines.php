@@ -9,13 +9,9 @@
  * - Transformer chains (trim|ucfirst)
  */
 
-use Scrawler\Bootstrap;
 use Scrawler\Scrawler;
 
 require_once dirname(__DIR__) . "/vendor/autoload.php";
-
-// Handle PHP 8.4 deprecation warnings from vendor libraries
-Bootstrap::init();
 
 $scrawler = new Scrawler();
 $url = "https://en.wikipedia.org/wiki/Main_Page";

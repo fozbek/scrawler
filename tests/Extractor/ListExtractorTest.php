@@ -32,6 +32,7 @@ final class ListExtractorTest extends TestCase
         $this->assertFalse($this->extractor->canHandle('div'));
         $this->assertFalse($this->extractor->canHandle(null));
         $this->assertFalse($this->extractor->canHandle([]));
+        $this->assertFalse($this->extractor->canHandle(['list-selector' => [], 'content' => []]));
         $this->assertFalse($this->extractor->canHandle(['list-selector' => 'li']));
     }
 

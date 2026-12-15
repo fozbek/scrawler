@@ -1,11 +1,8 @@
 <?php
 
-use Scrawler\Bootstrap;
 use Scrawler\Scrawler;
 
 require_once __DIR__ . "/vendor/autoload.php";
-
-Bootstrap::init();
 
 $html = '<tr class="athing submission" id="45947810"><td align="right" valign="top" class="title"><span class="rank">1.</span></td><td valign="top" class="votelinks"><center><a id="up_45947810"><div class="votearrow" title="upvote"></div></a></center></td><td class="title"><span class="titleline"><a href="https://www.zigbook.net">Open-source Zig book</a><span class="sitebit comhead"> (<a href="from?site=zigbook.net"><span class="sitestr">zigbook.net</span></a>)</span></span></td></tr>';
 

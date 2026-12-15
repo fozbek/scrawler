@@ -8,7 +8,7 @@ Scrawler is a modern, schema-based web scraping library for PHP with powerful tr
 
 ### PHP 8.4 Compatibility
 
-The library includes a `Bootstrap` class that handles PHP 8.4 deprecation warnings from vendor libraries (DiDom, Guzzle) which haven't been updated yet for the new implicitly nullable parameter requirements. The Bootstrap class uses a custom error handler that only suppresses E_DEPRECATED warnings from vendor code, keeping your own code's warnings intact.
+Bootstrap::init() is retained as a no-op for backwards compatibility.
 
 ## Development Commands
 
@@ -282,15 +282,14 @@ $this->register(new MyTransformer());
 ## Dependencies
 
 - PHP 8.1+
-- DiDom 2.0+
-- Guzzle 6.0|7.0+
-- PHPUnit 9
-- PHPStan 0.12+ (max level)
+- hkvstore/didom ^2.0.2
+- Guzzle ^7.14.1 or ^8.7
+- PHPUnit 10.5 to 13.5 depending on PHP version
+- PHPStan ^2.4 (max level)
 
 ## Stats
 
 - **Files**: 30+ source files
-- **Tests**: 47 tests, 107 assertions
 - **Transformers**: 20+ built-in
 - **PHPStan**: Max level, 0 errors
 - **Test Coverage**: Comprehensive

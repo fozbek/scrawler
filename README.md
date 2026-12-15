@@ -13,7 +13,7 @@ A modern, schema-based web scraping library for PHP with powerful transformers a
 - **JSON-Friendly**: Perfect for API usage
 - **Type-Safe**: Full PHPStan max level compliance
 - **Clean Architecture**: SOLID principles, no anti-patterns
-- **Well-Tested**: 47 tests, 107 assertions
+- **Well-Tested**: Automated tests for extraction and transformations
 
 ## Installation
 
@@ -24,11 +24,7 @@ composer require fozbek/scrawler
 ## Quick Start
 
 ```php
-use Scrawler\Bootstrap;
 use Scrawler\Scrawler;
-
-// Handle PHP 8.4 deprecation warnings from vendor libraries (optional)
-Bootstrap::init();
 
 $scrawler = new Scrawler();
 
@@ -45,18 +41,6 @@ $schema = [
 
 $data = $scrawler->scrape('https://example.com', $schema);
 ```
-
-### PHP 8.4 Compatibility
-
-If you're running PHP 8.4+, you may see deprecation warnings from vendor libraries (DiDom, Guzzle) related to implicitly nullable parameters. These are harmless but can clutter output. Use `Bootstrap::init()` to suppress these vendor-specific warnings:
-
-```php
-use Scrawler\Bootstrap;
-
-Bootstrap::init(); // Call once at the start of your script
-```
-
-This only suppresses deprecation warnings from vendor code, keeping your own code's warnings intact.
 
 ## Schema Syntax
 
@@ -297,6 +281,8 @@ $scrawler = new Scrawler($client);
 
 ## Testing
 
+The locked development dependencies require PHP 8.4.1 or later. On older supported PHP versions, run `composer update` to resolve a compatible PHPUnit version.
+
 ```bash
 # Run all tests
 composer test
@@ -320,8 +306,8 @@ composer analyse
 
 - PHP 8.1 or higher
 - ext-dom
-- Guzzle 6.0 or 7.0+
-- DiDom 2.0+
+- Guzzle ^7.14.1 or ^8.7
+- DiDOM ^2.0.2 via the PHP-compatible fork `hkvstore/didom`. This fork shares a namespace with the original package, so Composer cannot install both.
 
 ## License
 
@@ -341,4 +327,4 @@ Fatih Özbek - [mail@fatih.dev](mailto:mail@fatih.dev)
 ## Credits
 
 - [Guzzle](https://github.com/guzzle/guzzle) - HTTP client
-- [DiDom](https://github.com/Imangazaliev/DiDom) - DOM parsing
+- [DiDom](https://github.com/hkvstore/DiDOM) - DOM parsing

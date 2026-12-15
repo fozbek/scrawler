@@ -23,7 +23,6 @@ final class TextExtractor implements ExtractorInterface
     }
 
     /**
-     * @param mixed $context
      * @param mixed $value
      * @return mixed
      */
@@ -123,6 +122,10 @@ final class TextExtractor implements ExtractorInterface
         $cssSelector = $selector->getCssSelector();
         $attribute = $selector->getAttribute();
 
+        if ($attribute === null) {
+            return null;
+        }
+
         // If selector is empty, extract attribute from current context element
         if ($cssSelector === "" && $context instanceof Element) {
             return $context->attr($attribute);
@@ -137,7 +140,7 @@ final class TextExtractor implements ExtractorInterface
 
         $element = $elements[0];
 
-        if ($element instanceof Element && $attribute !== null) {
+        if ($element instanceof Element) {
             return $element->attr($attribute);
         }
 

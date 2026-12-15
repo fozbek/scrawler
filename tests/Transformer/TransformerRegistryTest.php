@@ -29,9 +29,7 @@ final class TransformerRegistryTest extends TestCase
 
         $this->assertNotNull($transformer);
 
-        if ($transformer !== null) {
-            $this->assertEquals("trim", $transformer->getName());
-        }
+        $this->assertEquals("trim", $transformer->getName());
     }
 
     public function testGetNonExistentTransformer(): void
@@ -67,6 +65,21 @@ final class TransformerRegistryTest extends TestCase
         $result = $this->registry->applyChain("  123.45  ", "trim|float");
 
         $this->assertSame(123.45, $result);
+    }
+
+    public function testUnsupportedConversionsPreserveTheInput(): void
+    {
+        $object = new \stdClass();
+        $this->assertSame($object, $this->registry->applyChain($object, "int"));
+        $this->assertSame($object, $this->registry->applyChain($object, "float"));
+        $this->assertSame(["a"], $this->registry->applyChain(["a"], "string"));
+    }
+
+    public function testAbsoluteValuePreservesNumericTypes(): void
+    {
+        $this->assertSame(42, $this->registry->applyChain("-42", "abs"));
+        $this->assertSame(1.5, $this->registry->applyChain("-1.5", "abs"));
+        $this->assertSame("n/a", $this->registry->applyChain("n/a", "abs"));
     }
 
     public function testApplyChainIgnoresUnknownTransformers(): void

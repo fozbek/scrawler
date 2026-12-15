@@ -69,10 +69,11 @@ final class ScrawlerTest extends TestCase
         $scrawler = new Scrawler();
         $result = $scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(3, $result["items"]);
-        $this->assertEquals("First", $result["items"][0]["text"]);
-        $this->assertEquals("Second", $result["items"][1]["text"]);
-        $this->assertEquals("Third", $result["items"][2]["text"]);
+        $this->assertSame([
+            ["text" => "First"],
+            ["text" => "Second"],
+            ["text" => "Third"],
+        ], $result["items"]);
     }
 
     public function testScrapeNestedList(): void
@@ -101,11 +102,10 @@ final class ScrawlerTest extends TestCase
         $scrawler = new Scrawler();
         $result = $scrawler->scrape($html, $schema, true);
 
-        $this->assertCount(2, $result["products"]);
-        $this->assertEquals("Product 1", $result["products"][0]["name"]);
-        $this->assertEquals('$10', $result["products"][0]["price"]);
-        $this->assertEquals("Product 2", $result["products"][1]["name"]);
-        $this->assertEquals('$20', $result["products"][1]["price"]);
+        $this->assertSame([
+            ["name" => "Product 1", "price" => '$10'],
+            ["name" => "Product 2", "price" => '$20'],
+        ], $result["products"]);
     }
 
     public function testScrapeMissingElement(): void
@@ -180,11 +180,10 @@ final class ScrawlerTest extends TestCase
 
         $this->assertEquals("Article Title", $result["title"]);
         $this->assertEquals("By John Doe", $result["author"]);
-        $this->assertCount(2, $result["tags"]);
-        $this->assertEquals("PHP", $result["tags"][0]["name"]);
-        $this->assertEquals("/tag/php", $result["tags"][0]["url"]);
-        $this->assertEquals("Web", $result["tags"][1]["name"]);
-        $this->assertEquals("/tag/web", $result["tags"][1]["url"]);
+        $this->assertSame([
+            ["name" => "PHP", "url" => "/tag/php"],
+            ["name" => "Web", "url" => "/tag/web"],
+        ], $result["tags"]);
     }
 
     public function testScrapeFromUrl(): void

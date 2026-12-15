@@ -19,18 +19,15 @@ final class ListExtractor implements ExtractorInterface
     }
 
     /**
-     * @param mixed $context
      * @param mixed $value
      * @return array<int, array<int|string, mixed>>
      */
     public function extract($context, $value): array
     {
-        if (!$this->canHandle($value)) {
+        $normalized = $this->normalizeSchema($value);
+        if ($normalized === null) {
             return [];
         }
-
-        // Detect format and normalize
-        $normalized = $this->normalizeSchema($value);
 
         $items = [];
         $elements = $context->find($normalized["selector"]);
@@ -46,6 +43,10 @@ final class ListExtractor implements ExtractorInterface
         }
 
         foreach ($elements as $element) {
+            if (!$element instanceof \DiDom\Element) {
+                continue;
+            }
+
             $item = [];
             foreach ($normalized["content"] as $key => $contentValue) {
                 $extractor = $this->factory->create($contentValue);
@@ -59,70 +60,44 @@ final class ListExtractor implements ExtractorInterface
 
     public function canHandle($value): bool
     {
-        if (!is_array($value)) {
-            return false;
-        }
-
-        // Old format: has 'list-selector' key
-        if (isset($value["list-selector"]) && isset($value["content"])) {
-            return is_array($value["content"]);
-        }
-
-        // New format: search for a CSS selector key (not 'limit' or 'offset')
-        foreach ($value as $key => $val) {
-            if (is_string($key) && $key !== "limit" && $key !== "offset") {
-                if ($this->isCssSelector($key) && is_array($val)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return $this->normalizeSchema($value) !== null;
     }
 
     /**
-     * Normalize schema to consistent format.
-     *
-     * @param array<string, mixed> $value
-     * @return array{selector: string, content: array<string, mixed>, limit: int|null, offset: int}
+     * @return array{selector: string, content: array<array-key, mixed>, limit: int|null, offset: int}|null
      */
-    private function normalizeSchema(array $value): array
+    private function normalizeSchema(mixed $value): ?array
     {
-        // Old format
-        if (isset($value["list-selector"])) {
-            return [
-                "selector" => $value["list-selector"],
-                "content" => $value["content"],
-                "limit" => $value["limit"] ?? null,
-                "offset" => $value["offset"] ?? 0,
-            ];
+        if (!is_array($value)) {
+            return null;
         }
 
-        // New format - find the selector key
-        $selector = null;
-        $content = [];
-        $limit = null;
-        $offset = 0;
+        $limit = is_int($value["limit"] ?? null) ? $value["limit"] : null;
+        $offset = is_int($value["offset"] ?? null) ? $value["offset"] : 0;
 
-        foreach ($value as $key => $val) {
-            if (is_string($key)) {
-                if ($key === "limit" && is_int($val)) {
-                    $limit = $val;
-                } elseif ($key === "offset" && is_int($val)) {
-                    $offset = $val;
-                } elseif ($this->isCssSelector($key) && is_array($val)) {
+        if (isset($value["list-selector"])) {
+            if (!is_string($value["list-selector"]) || !is_array($value["content"] ?? null)) {
+                return null;
+            }
+            $selector = $value["list-selector"];
+            $content = $value["content"];
+        } else {
+            $selector = null;
+            $content = [];
+            foreach ($value as $key => $val) {
+                if (is_string($key) && $key !== "limit" && $key !== "offset" &&
+                    is_array($val) && $this->isCssSelector($key)) {
                     $selector = $key;
                     $content = $val;
                 }
             }
         }
 
-        return [
-            "selector" => $selector ?? "",
-            "content" => $content,
-            "limit" => $limit,
-            "offset" => $offset,
-        ];
+        if ($selector === null) {
+            return null;
+        }
+
+        return compact("selector", "content", "limit", "offset");
     }
 
     /**

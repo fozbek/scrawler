@@ -8,7 +8,11 @@ final class StringTransformer implements TransformerInterface
 {
     public function transform($value)
     {
-        return (string) $value;
+        if (is_scalar($value) || $value === null || $value instanceof \Stringable || is_resource($value)) {
+            return (string) $value;
+        }
+
+        return $value;
     }
 
     public function getName(): string

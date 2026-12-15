@@ -10,13 +10,9 @@
  * - Data type conversions
  */
 
-use Scrawler\Bootstrap;
 use Scrawler\Scrawler;
 
 require_once dirname(__DIR__) . "/vendor/autoload.php";
-
-// Handle PHP 8.4 deprecation warnings from vendor libraries
-Bootstrap::init();
 
 $scrawler = new Scrawler();
 

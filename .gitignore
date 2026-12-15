@@ -1,3 +1,5 @@
 /vendor/
 /html/
 /.idea/
+/.phpunit.cache/
+/.phpunit.result.cache

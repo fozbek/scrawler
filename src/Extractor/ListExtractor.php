@@ -30,7 +30,7 @@ final class ListExtractor implements ExtractorInterface
         }
 
         $items = [];
-        $elements = $context->find($normalized["selector"]);
+        $elements = Context::from($context)->find($normalized["selector"]);
 
         // Apply offset
         if ($normalized["offset"] > 0) {
@@ -43,10 +43,6 @@ final class ListExtractor implements ExtractorInterface
         }
 
         foreach ($elements as $element) {
-            if (!$element instanceof \DiDom\Element) {
-                continue;
-            }
-
             $item = [];
             foreach ($normalized["content"] as $key => $contentValue) {
                 $extractor = $this->factory->create($contentValue);

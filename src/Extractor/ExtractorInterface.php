@@ -2,9 +2,6 @@
 
 namespace Scrawler\Extractor;
 
-use DiDom\Document;
-use DiDom\Element;
-
 /**
  * Interface for all extractors.
  */
@@ -13,7 +10,7 @@ interface ExtractorInterface
     /**
      * Extract data from the given context.
      *
-     * @param Document|Element $context The document or element to extract from
+     * @param object $context A Scrawler context, Symfony crawler or legacy DiDOM node
      * @param mixed $value The schema value that defines the extraction
      * @return mixed The extracted data
      */

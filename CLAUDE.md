@@ -87,7 +87,7 @@ composer analyse
 
 1. `Scrawler::scrape($urlOrHtml, $schema, $isHtml)`
 2. If URL: `HttpClient::fetch()` retrieves HTML
-3. Create DiDom Document
+3. Create a Symfony DomCrawler context
 4. For each schema key-value:
    - `ExtractorFactory::create()` finds matching extractor
    - Extractor processes value (with transformers if applicable)
@@ -282,7 +282,7 @@ $this->register(new MyTransformer());
 ## Dependencies
 
 - PHP 8.1+
-- hkvstore/didom ^2.0.2
+- Symfony DomCrawler and CssSelector ^6.4 || ^7.4 || ^8.0
 - Guzzle ^7.14.1 or ^8.7
 - PHPUnit 10.5 to 13.5 depending on PHP version
 - PHPStan ^2.4 (max level)

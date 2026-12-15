@@ -2,7 +2,7 @@
 
 namespace Scrawler\Tests\Extractor;
 
-use DiDom\Document;
+use Symfony\Component\DomCrawler\Crawler;
 use PHPUnit\Framework\TestCase;
 use Scrawler\Extractor\ExtractorFactory;
 use Scrawler\Extractor\ListExtractor;
@@ -39,7 +39,7 @@ final class ListExtractorTest extends TestCase
     public function testExtractSimpleList(): void
     {
         $html = '<ul><li>One</li><li>Two</li><li>Three</li></ul>';
-        $doc = new Document($html);
+        $doc = new Crawler($html);
 
         $schema = [
             'list-selector' => 'li',
@@ -60,7 +60,7 @@ final class ListExtractorTest extends TestCase
             <div class="item"><h2>Item 1</h2><a href="/1">Link</a></div>
             <div class="item"><h2>Item 2</h2><a href="/2">Link</a></div>
         ';
-        $doc = new Document($html);
+        $doc = new Crawler($html);
 
         $schema = [
             'list-selector' => '.item',
@@ -82,7 +82,7 @@ final class ListExtractorTest extends TestCase
     public function testExtractEmptyList(): void
     {
         $html = '<ul></ul>';
-        $doc = new Document($html);
+        $doc = new Crawler($html);
 
         $schema = [
             'list-selector' => 'li',

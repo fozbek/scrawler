@@ -7,7 +7,8 @@ namespace Scrawler\Extractor;
  */
 final class NullExtractor implements ExtractorInterface
 {
-    public function extract($context, $value): null
+    /** @return null */
+    public function extract($context, $value)
     {
         return null;
     }

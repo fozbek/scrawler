@@ -16,11 +16,9 @@
   "require": {
     "php": "^8.1",
     "guzzlehttp/guzzle": "^7.14.1 || ^8.7",
-    "hkvstore/didom": "^2.0.2",
+    "symfony/dom-crawler": "^6.4 || ^7.4 || ^8.0",
+    "symfony/css-selector": "^6.4 || ^7.4 || ^8.0",
     "ext-dom": "*"
-  },
-  "conflict": {
-    "imangazaliev/didom": "*"
   },
   "require-dev": {
     "roave/security-advisories": "dev-latest",

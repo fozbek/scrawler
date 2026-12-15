@@ -2,7 +2,6 @@
 
 namespace Scrawler\Extractor;
 
-use DiDom\Element;
 use Scrawler\Transformer\TransformerRegistry;
 
 /**
@@ -26,11 +25,10 @@ final class CurrentTextExtractor implements ExtractorInterface
      */
     public function extract($context, $value)
     {
-        if (!($context instanceof Element)) {
+        $text = Context::from($context)->currentText();
+        if ($text === null) {
             return null;
         }
-
-        $text = trim($context->text());
 
         // Handle array format: [null, transformers]
         if (

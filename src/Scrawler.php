@@ -2,8 +2,8 @@
 
 namespace Scrawler;
 
-use DiDom\Document;
 use GuzzleHttp\Client;
+use Scrawler\Extractor\Context;
 use Scrawler\Extractor\ExtractorFactory;
 use Scrawler\Http\HttpClient;
 
@@ -53,7 +53,7 @@ final class Scrawler
         bool $isHtml = false,
     ): array {
         $html = $isHtml ? $urlOrHtml : $this->httpClient->fetch($urlOrHtml);
-        $document = new Document($html);
+        $document = Context::fromHtml($html);
 
         return $this->extractData($document, $schema);
     }
@@ -61,11 +61,10 @@ final class Scrawler
     /**
      * Extract data from a document using the schema.
      *
-     * @param Document|\DiDom\Element $context
      * @param array<string, mixed> $schema
      * @return array<string, mixed>
      */
-    private function extractData($context, array $schema): array
+    private function extractData(Context $context, array $schema): array
     {
         $result = [];
 

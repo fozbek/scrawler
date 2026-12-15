@@ -2,7 +2,6 @@
 
 namespace Scrawler\Extractor;
 
-use DiDom\Element;
 use Scrawler\Selector\Selector;
 use Scrawler\Transformer\TransformerRegistry;
 
@@ -76,74 +75,22 @@ final class TextExtractor implements ExtractorInterface
         return false;
     }
 
-    /**
-     * Extract value from a selector string.
-     *
-     * @param \DiDom\Document|\DiDom\Element $context
-     */
-    private function extractFromSelector(
-        $context,
-        string $selectorString,
-    ): ?string {
+    private function extractFromSelector(object $context, string $selectorString): ?string
+    {
         $selector = Selector::fromString($selectorString);
-
-        if ($selector->hasAttribute()) {
-            return $this->extractAttribute($context, $selector);
-        }
-
-        return $this->extractText($context, $selector);
-    }
-
-    /**
-     * @param \DiDom\Document|\DiDom\Element $context
-     */
-    private function extractText($context, Selector $selector): ?string
-    {
-        $elements = $context->find($selector->getCssSelector());
-
-        if (empty($elements)) {
-            return null;
-        }
-
-        $element = $elements[0];
-
-        if ($element instanceof Element) {
-            return trim($element->text());
-        }
-
-        return null;
-    }
-
-    /**
-     * @param \DiDom\Document|\DiDom\Element $context
-     */
-    private function extractAttribute($context, Selector $selector): ?string
-    {
-        $cssSelector = $selector->getCssSelector();
+        $scope = Context::from($context);
+        $css = $selector->getCssSelector();
         $attribute = $selector->getAttribute();
 
-        if ($attribute === null) {
+        if ($css === "" && $attribute !== null) {
+            return $scope->currentAttribute($attribute);
+        }
+
+        $first = $scope->select($css)->first();
+        if (!$first->count()) {
             return null;
         }
 
-        // If selector is empty, extract attribute from current context element
-        if ($cssSelector === "" && $context instanceof Element) {
-            return $context->attr($attribute);
-        }
-
-        // Otherwise find elements with the selector
-        $elements = $context->find($cssSelector);
-
-        if (empty($elements)) {
-            return null;
-        }
-
-        $element = $elements[0];
-
-        if ($element instanceof Element) {
-            return $element->attr($attribute);
-        }
-
-        return null;
+        return $attribute === null ? trim($first->text(null, false)) : $first->attr($attribute);
     }
 }

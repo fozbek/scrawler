@@ -279,9 +279,15 @@ $client = new Client([
 $scrawler = new Scrawler($client);
 ```
 
+## Upgrading from 2.0
+
+The scrape method, schema formats and transformers work as before. Symfony now handles DOM traversal and CSS selectors. Scrawler no longer requires either DiDOM package or conflicts with the original package.
+
+If your application directly constructs DiDOM documents or elements for the extractors, declare the DiDOM package you use in your own composer.json. Extractors also accept Symfony Crawler instances. For document-level extraction, pass a DOMDocument. A Crawler acts as the current list item.
+
 ## Testing
 
-The locked development dependencies require PHP 8.4.1 or later. On older supported PHP versions, run `composer update` to resolve a compatible PHPUnit version.
+The locked development dependencies require PHP 8.4.1 or later. Use a patched PHP release that satisfies the development security advisories. The runtime dependency range is wider.
 
 ```bash
 # Run all tests
@@ -307,7 +313,7 @@ composer analyse
 - PHP 8.1 or higher
 - ext-dom
 - Guzzle ^7.14.1 or ^8.7
-- DiDOM ^2.0.2 via the PHP-compatible fork `hkvstore/didom`. This fork shares a namespace with the original package, so Composer cannot install both.
+- Symfony DomCrawler and CssSelector (^6.4, ^7.4 or ^8.0)
 
 ## License
 
@@ -327,4 +333,4 @@ Fatih Özbek - [mail@fatih.dev](mailto:mail@fatih.dev)
 ## Credits
 
 - [Guzzle](https://github.com/guzzle/guzzle) - HTTP client
-- [DiDom](https://github.com/hkvstore/DiDOM) - DOM parsing
+- [Symfony DomCrawler](https://symfony.com/doc/current/components/dom_crawler.html) and [CssSelector](https://symfony.com/doc/current/components/css_selector.html) for DOM traversal and CSS selectors

@@ -2,7 +2,7 @@
 
 namespace Scrawler\Tests\Extractor;
 
-use DiDom\Document;
+use Symfony\Component\DomCrawler\Crawler;
 use PHPUnit\Framework\TestCase;
 use Scrawler\Extractor\TextExtractor;
 
@@ -31,7 +31,7 @@ final class TextExtractorTest extends TestCase
     public function testExtractText(): void
     {
         $html = '<div><p>Hello World</p></div>';
-        $doc = new Document($html);
+        $doc = new Crawler($html);
 
         $result = $this->extractor->extract($doc, 'p');
 
@@ -41,7 +41,7 @@ final class TextExtractorTest extends TestCase
     public function testExtractAttribute(): void
     {
         $html = '<a href="https://example.com">Link</a>';
-        $doc = new Document($html);
+        $doc = new Crawler($html);
 
         $result = $this->extractor->extract($doc, 'a@href');
 
@@ -51,7 +51,7 @@ final class TextExtractorTest extends TestCase
     public function testExtractMissingElement(): void
     {
         $html = '<div></div>';
-        $doc = new Document($html);
+        $doc = new Crawler($html);
 
         $result = $this->extractor->extract($doc, 'p');
 
@@ -61,7 +61,7 @@ final class TextExtractorTest extends TestCase
     public function testExtractMissingAttribute(): void
     {
         $html = '<a>No href</a>';
-        $doc = new Document($html);
+        $doc = new Crawler($html);
 
         $result = $this->extractor->extract($doc, 'a@href');
 
@@ -71,7 +71,7 @@ final class TextExtractorTest extends TestCase
     public function testExtractTrimsWhitespace(): void
     {
         $html = '<p>  Content with spaces  </p>';
-        $doc = new Document($html);
+        $doc = new Crawler($html);
 
         $result = $this->extractor->extract($doc, 'p');
 
